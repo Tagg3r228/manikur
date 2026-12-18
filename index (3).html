@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nail Studio — маникюр</title>
+<style>
+  :root{
+    --bg:#faf7f5; --ink:#2a2320; --muted:#8a7f78;
+    --accent:#c98b7a; --accent-dark:#a96b5a;
+    --card:#ffffff; --line:#e8e0db;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;
+    background:rgba(250,247,245,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+  .logo{font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .nav a{color:var(--ink);text-decoration:none;margin-left:24px;font-size:14px}
+  .nav a:hover{color:var(--accent)}
+  .hero{padding:96px 0 80px;text-align:center}
+  .hero h1{font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:20px auto 0;max-width:520px;color:var(--muted);font-size:18px}
+  .btn{display:inline-block;margin-top:32px;padding:14px 32px;
+    background:var(--accent);color:#fff;text-decoration:none;
+    border-radius:999px;font-weight:600;font-size:15px;transition:background .2s}
+  .btn:hover{background:var(--accent-dark)}
+  section{padding:72px 0}
+  .sec-title{font-size:28px;font-weight:700;margin-bottom:8px}
+  .sec-sub{color:var(--muted);margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .card h3{font-size:18px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .price{margin-top:16px;font-weight:700;color:var(--accent);font-size:16px}
+  .contact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px}
+  .contact form{display:grid;gap:14px;max-width:480px;margin-top:24px}
+  .contact input,.contact textarea{width:100%;padding:14px 16px;border:1px solid var(--line);
+    border-radius:12px;font:inherit;background:var(--bg)}
+  .contact textarea{min-height:110px;resize:vertical}
+  .contact button{padding:14px;background:var(--accent);color:#fff;border:0;
+    border-radius:12px;font:inherit;font-weight:600;cursor:pointer}
+  .contact button:hover{background:var(--accent-dark)}
+  .contact .note{font-size:13px;color:var(--muted);margin-top:8px}
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;
+    border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">nail<span>.</span>studio</div>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#contact">Запись</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>Маникюр, который <em>держит форму</em></h1>
+  <p>Аккуратно, стерильно, без спешки. Запись на неделю вперёд.</p>
+  <a class="btn" href="#contact">Записаться</a>
+</div>
+
+<section id="services" class="wrap">
+  <div class="sec-title">Услуги</div>
+  <div class="sec-sub">Цены и время — ориентир, финально обсуждаем на записи.</div>
+  <div class="grid">
+    <div class="card">
+      <h3>Классический маникюр</h3>
+      <p>Обработка, форма, кутикула, уход.</p>
+      <div class="price">1 500 ₽ · 60 мин</div>
+    </div>
+    <div class="card">
+      <h3>Маникюр + покрытие</h3>
+      <p>Гель-лак, любой цвет из палитры.</p>
+      <div class="price">2 500 ₽ · 90 мин</div>
+    </div>
+    <div class="card">
+      <h3>Наращивание</h3>
+      <p>Гель, форма и длина на выбор.</p>
+      <div class="price">3 500 ₽ · 150 мин</div>
+    </div>
+    <div class="card">
+      <h3>Дизайн</h3>
+      <p>Роспись, стемпинг, френч, акценты.</p>
+      <div class="price">от 300 ₽</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="contact">
+    <div class="sec-title">Запись</div>
+    <div class="sec-sub">Оставь контакт и удобное время — подтвержу в течение дня.</div>
+    <form onsubmit="event.preventDefault(); alert('Форма-заглушка. Подключи Telegram/WhatsApp или почту.');">
+      <input type="text" placeholder="Имя" required>
+      <input type="tel" placeholder="Телефон или Telegram" required>
+      <textarea placeholder="Услуга, дата, пожелания"></textarea>
+      <button type="submit">Отправить</button>
+    </form>
+    <div class="note">Форма пока ничего не отправляет — нужен бэкенд или сервис вроде Formspree.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">nail.studio · сделано вручную</div>
+</footer>
+
+</body>
+</html>
